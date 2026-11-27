@@ -124,11 +124,11 @@ export const DICT_HOME: Record<string, Record<Lang, string>> = {
   'lead.tag': { pt: 'Download', en: 'Download', es: 'Descarga' },
   'lead.pronto': { pt: 'Tudo pronto!', en: 'All set!', es: '¡Todo listo!' },
   'lead.liberado': {
-    pt: 'Seu material está liberado. Obrigado pelo cadastro.',
-    en: 'Your material is ready. Thank you for signing up.',
-    es: 'Tu material está disponible. Gracias por registrarte.',
+    pt: 'Obrigado pelo cadastro! O download começou automaticamente. Se não baixou, use o botão abaixo.',
+    en: 'Thank you for signing up! Your download has started automatically. If it did not, use the button below.',
+    es: '¡Gracias por registrarte! La descarga comenzó automáticamente. Si no empezó, usa el botón de abajo.',
   },
-  'lead.baixar': { pt: 'Baixar agora', en: 'Download now', es: 'Descargar ahora' },
+  'lead.baixar': { pt: 'Baixar o arquivo', en: 'Download the file', es: 'Descargar el archivo' },
   'lead.intro': {
     pt: 'Preencha para liberar o download. Entraremos em contato com novidades e suporte.',
     en: 'Fill in the form to unlock the download. We will get in touch with news and support.',

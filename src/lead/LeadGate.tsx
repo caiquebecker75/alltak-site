@@ -33,6 +33,23 @@ const LeadCtx = createContext<Ctx>({ open: () => {} })
 export const useLeadGate = () => useContext(LeadCtx)
 
 const LS_KEY = 'alltak_lead'
+
+// Dispara o download na hora, dentro do gesto do clique: o visitante não pode
+// depender de um segundo clique para receber o arquivo (incidente de 27/11).
+const iniciarDownload = (url: string) => {
+  try {
+    const a = document.createElement('a')
+    a.href = url
+    a.download = ''
+    a.rel = 'noreferrer'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  } catch {
+    /* o botão visível no modal segue como caminho manual */
+  }
+}
+
 const field =
   'w-full border border-black/15 bg-white px-4 py-3 text-sm text-alltak-black outline-none focus:border-alltak-blue'
 
@@ -63,6 +80,7 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
         }
         setDownload(d)
         setDone(true)
+        iniciarDownload(d.url)
       } else {
         setDownload(d)
       }
@@ -89,6 +107,7 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
       /* ignore storage errors */
     }
     setDone(true)
+    if (download) iniciarDownload(download.url)
   }
 
   return (
@@ -112,13 +131,14 @@ export function LeadGateProvider({ children }: { children: ReactNode }) {
                 <p className="mt-2 text-sm text-alltak-black/65">
                   {t('lead.liberado')}
                 </p>
+                {/* fallback visível: o download já disparou sozinho; este botão
+                    repete e NÃO fecha o modal, para o visitante não perder o rastro */}
                 <a
                   href={download.url}
                   target="_blank"
                   rel="noreferrer"
                   download
                   className="btn-trapezoid btn-blue mt-5"
-                  onClick={close}
                 >
                   {t('lead.baixar')}
                 </a>
