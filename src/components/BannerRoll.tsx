@@ -18,12 +18,23 @@ type Banner = {
   kicker: string
   titulo: string[]
   tituloCelular?: string[] // quebra de linha da arte do celular, quando muda
-  sub: string
-  texto: string
+  sub?: string // banners de lançamento simples (nov/2026) não têm subtítulo
+  texto?: string // nem linha de apoio: só Lançamento + nome + Confira
   link: string // rota interna, ou URL externa (abre em nova aba)
 }
 
+// Lançamentos Decor aprovados em 26/11/2026 (Alessandro): artes sem texto,
+// só o destaque "Lançamento", o nome do produto e o botão "Confira".
+const LANCAMENTOS_DECOR: Banner[] = [
+  { key: 'siena', fundo: 'siena', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Mármore', 'Siena'], link: '/cor/decor/977D127' },
+  { key: 'florenca', fundo: 'florenca', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Mármore', 'Florença'], link: '/cor/decor/977D129' },
+  { key: 'badajoz', fundo: 'badajoz', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Kroma Wood', 'Badajoz'], link: '/cor/decor/977KW55' },
+  { key: 'oviedo', fundo: 'oviedo', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Kroma Wood', 'Oviedo'], link: '/cor/decor/977KW54' },
+  { key: 'tarragona', fundo: 'tarragona', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Kroma Wood', 'Tarragona'], link: '/cor/decor/977KW53' },
+]
+
 const BANNERS: Banner[] = [
+  ...LANCAMENTOS_DECOR,
   {
     key: 'evolution',
     fundo: 'evolution',
@@ -113,12 +124,16 @@ function Slide({ b, ativo }: { b: Banner; ativo: boolean }) {
               <span key={l} className="block md:hidden">{l}</span>
             ))}
           </h3>
-          <div className="mt-[2.5vw] font-display text-[4.2vw] font-normal md:mt-[0.8vw] md:text-[clamp(0.95rem,1.35vw,1.9rem)] uppercase tracking-[0.12em]" style={{ color: b.acento }}>
-            {t(b.sub)}
-          </div>
-          <p className="mt-[2.5vw] max-w-[30rem] font-display text-[3.9vw] font-light md:mt-[1vw] md:max-w-[33vw] md:text-[clamp(0.95rem,1.4vw,2rem)] uppercase leading-[1.1] tracking-[0.04em] text-white/90">
-            {t(b.texto)}
-          </p>
+          {b.sub && (
+            <div className="mt-[2.5vw] font-display text-[4.2vw] font-normal md:mt-[0.8vw] md:text-[clamp(0.95rem,1.35vw,1.9rem)] uppercase tracking-[0.12em]" style={{ color: b.acento }}>
+              {t(b.sub)}
+            </div>
+          )}
+          {b.texto && (
+            <p className="mt-[2.5vw] max-w-[30rem] font-display text-[3.9vw] font-light md:mt-[1vw] md:max-w-[33vw] md:text-[clamp(0.95rem,1.4vw,2rem)] uppercase leading-[1.1] tracking-[0.04em] text-white/90">
+              {t(b.texto)}
+            </p>
+          )}
           {(() => {
             const cls = 'btn-trapezoid mt-[6vw] self-start !px-7 !py-2.5 md:mt-[2vw]'
             const st = { background: b.acento, color: b.acentoTexto ?? '#fff' }
