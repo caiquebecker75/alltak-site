@@ -1062,6 +1062,28 @@
   "semTextura": true
  },
  {
+  "code": "977D133",
+  "name": "Mármore Montese Fosco",
+  "family": "Pedras",
+  "hex": "#acaaa9",
+  "swatch": null,
+  "applied": null,
+  "bobina": "bobina/977d133-marmore-montese-fosco.jpg",
+  "doDrive": true,
+  "semTextura": true
+ },
+ {
+  "code": "977D132",
+  "name": "Mármore Montese Brilho",
+  "family": "Pedras",
+  "hex": "#b2b1af",
+  "swatch": null,
+  "applied": null,
+  "bobina": "bobina/977d132-marmore-montese-brilho.jpg",
+  "doDrive": true,
+  "semTextura": true
+ },
+ {
   "code": "977D131",
   "name": "Mármore Pienza Fosco",
   "family": "Pedras",
