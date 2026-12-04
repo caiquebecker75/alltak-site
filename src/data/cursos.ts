@@ -104,7 +104,7 @@ export const CURSOS: Curso[] = [
     ],
     fatos: {
       carga: '16 horas em 2 dias, das 8h às 17h, com 1h de almoço',
-      investimento: 'R$ 1.119,99 em até 6x sem juros',
+      investimento: 'R$ 1.199,99 em até 6x sem juros',
       local: LOCAL_ALLTAK,
       requisitos: 'Ser maior de 18 anos.',
     },
@@ -193,7 +193,7 @@ export const CURSOS: Curso[] = [
     ],
     fatos: {
       carga: '16 horas, das 8h às 17h, com 1h de almoço',
-      investimento: 'R$ 1.119,99 em até 6x sem juros',
+      investimento: 'R$ 1.199,99 em até 6x sem juros',
       local: 'Fábrica da Alltak® em Guarulhos – SP',
       requisitos: 'Ser maior de 18 anos.',
     },

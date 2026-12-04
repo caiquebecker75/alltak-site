@@ -211,7 +211,17 @@ export default function Instaladores() {
                 </div>
               )}
               <div className="mt-5 max-h-72 space-y-3 overflow-auto pr-2 text-sm leading-relaxed text-white/75">
-                {(aberto.bio || t('inst.semBio')).split('\n').map((par, i) => <p key={i}>{par}</p>)}
+                {(aberto.bio || t('inst.semBio')).split('\n').map((par, i) => (
+                  <p key={i}>
+                    {par.split(/([\w.+-]+@[\w-]+\.[\w.]+)/).map((parte, j) =>
+                      j % 2 ? (
+                        <a key={j} href={`mailto:${parte}`} className="text-white/90 underline underline-offset-2 hover:text-alltak-blue">{parte}</a>
+                      ) : (
+                        parte
+                      ),
+                    )}
+                  </p>
+                ))}
               </div>
               {aberto.instagram && (
                 <a href={aberto.instagram} target="_blank" rel="noreferrer" className="btn-trapezoid btn-blue mt-6 !py-2.5 !text-base">
