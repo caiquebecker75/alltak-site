@@ -1062,6 +1062,28 @@
   "semTextura": true
  },
  {
+  "code": "977D131",
+  "name": "Mármore Pienza Fosco",
+  "family": "Pedras",
+  "hex": "#c0aea0",
+  "swatch": null,
+  "applied": null,
+  "bobina": "bobina/977d131-marmore-pienza-fosco.jpg",
+  "doDrive": true,
+  "semTextura": true
+ },
+ {
+  "code": "977D130",
+  "name": "Mármore Pienza Brilho",
+  "family": "Pedras",
+  "hex": "#c5b8ab",
+  "swatch": null,
+  "applied": null,
+  "bobina": "bobina/977d130-marmore-pienza-brilho.jpg",
+  "doDrive": true,
+  "semTextura": true
+ },
+ {
   "code": "977D28",
   "name": "Tijolo Branco",
   "family": "Pedras",
