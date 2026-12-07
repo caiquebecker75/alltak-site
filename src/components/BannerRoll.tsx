@@ -20,7 +20,9 @@ type Banner = {
   tituloCelular?: string[] // quebra de linha da arte do celular, quando muda
   sub?: string // banners de lançamento simples (nov/2026) não têm subtítulo
   texto?: string // nem linha de apoio: só Lançamento + nome + Confira
-  link: string // rota interna, ou URL externa (abre em nova aba)
+  link: string // rota interna, ou URL externa (abre em nova aba); vazio = sem botão
+  soArte?: string // arte com o texto já aplicado: o site não escreve nada por cima; o valor é o texto alternativo
+  ate?: string // AAAA-MM-DD: some do carrossel depois deste dia (comunicados com data)
 }
 
 // Lançamentos Decor aprovados em 26/11/2026 (Alessandro): artes sem texto,
@@ -33,7 +35,19 @@ const LANCAMENTOS_DECOR: Banner[] = [
   { key: 'tarragona', fundo: 'tarragona', acento: '#c8a66a', acentoTexto: '#00205b', kicker: 'banner.lancamento', titulo: ['Kroma Wood', 'Tarragona'], link: '/cor/decor/977KW53' },
 ]
 
-const BANNERS: Banner[] = [
+// Comunicado de férias coletivas (fim de 2026): arte pronta, sem botão; sai
+// do ar sozinho depois do retorno em 06/01/2027.
+const COMUNICADOS: Banner[] = [
+  {
+    key: 'ferias', fundo: 'ferias', acento: '#0080ff', kicker: '', titulo: [], link: '', ate: '2027-01-06',
+    soArte: 'Obrigado por fazer parte dos nossos 25 anos. Feliz Natal e um ótimo 2027! Atenção: pedidos até 11/12, às 14h. Estaremos em férias coletivas de 21/12/26 a 04/01/27. Voltamos em 06/01/2027.',
+  },
+]
+
+const hoje = new Date().toISOString().slice(0, 10)
+
+const TODOS: Banner[] = [
+  ...COMUNICADOS,
   ...LANCAMENTOS_DECOR,
   {
     key: 'evolution',
@@ -81,6 +95,8 @@ const BANNERS: Banner[] = [
   },
 ]
 
+const BANNERS = TODOS.filter((b) => !b.ate || hoje <= b.ate)
+
 const DURATION = 6000
 
 function Slide({ b, ativo }: { b: Banner; ativo: boolean }) {
@@ -101,11 +117,13 @@ function Slide({ b, ativo }: { b: Banner; ativo: boolean }) {
           src={`./assets/2026/rotativo-${b.fundo}.webp`}
           srcSet={`./assets/2026/rotativo-${b.fundo}-1280.webp 1280w, ./assets/2026/rotativo-${b.fundo}.webp 2560w`}
           sizes="100vw"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-bottom md:object-right"
-          style={{ transform: ativo ? 'scale(1.04)' : 'scale(1)', transition: `transform ${DURATION + 1200}ms linear`, transformOrigin: 'right center' }}
+          alt={b.soArte ?? ''}
+          // arte com texto aplicado: inteira e parada (sem zoom), para não cortar a mensagem
+          className={`absolute inset-0 h-full w-full ${b.soArte ? 'object-contain' : 'object-cover object-bottom md:object-right'}`}
+          style={b.soArte ? undefined : { transform: ativo ? 'scale(1.04)' : 'scale(1)', transition: `transform ${DURATION + 1200}ms linear`, transformOrigin: 'right center' }}
         />
       </picture>
+      {!b.soArte && (
       <div className="absolute inset-0">
         {/* bloco de texto: mesma posição (fixo pelo topo) e tipografia em todos os
             banners; títulos de 1 ou 2 linhas só mudam onde o bloco termina */}
@@ -134,7 +152,7 @@ function Slide({ b, ativo }: { b: Banner; ativo: boolean }) {
               {t(b.texto)}
             </p>
           )}
-          {(() => {
+          {b.link && (() => {
             const cls = 'btn-trapezoid mt-[6vw] self-start !px-7 !py-2.5 md:mt-[2vw]'
             const st = { background: b.acento, color: b.acentoTexto ?? '#fff' }
             const rotulo = `${t('banner.confira')} →`
@@ -150,6 +168,7 @@ function Slide({ b, ativo }: { b: Banner; ativo: boolean }) {
           })()}
         </div>
       </div>
+      )}
     </div>
   )
 }
@@ -180,8 +199,11 @@ export default function BannerRoll() {
         <Slide key={b.key} b={b} ativo={idx === i} />
       ))}
 
-      {/* legibility gradient for the progress dots */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" aria-hidden />
+      {/* legibility gradient for the progress dots (não em arte com texto aplicado,
+          para não escurecer a mensagem) */}
+      {!BANNERS[i]?.soArte && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" aria-hidden />
+      )}
 
       {/* setas discretas, uma de cada lado */}
       {[
@@ -201,14 +223,14 @@ export default function BannerRoll() {
       ))}
 
       {/* controles */}
-      <div className="container-x absolute inset-x-0 bottom-8 z-10 flex items-end justify-end gap-6">
-        <div className="flex items-center gap-2">
+      <div className={`container-x absolute inset-x-0 z-10 flex items-end justify-end gap-6 transition-[bottom] ${BANNERS[i]?.soArte ? 'bottom-2 md:bottom-3' : 'bottom-8'}`}>
+        <div className="flex items-center gap-1.5 md:gap-2">
           {BANNERS.map((b, idx) => (
             <button
               key={b.key}
               onClick={() => setI(idx)}
               aria-label={`Banner ${idx + 1}`}
-              className="group relative h-1.5 w-12 overflow-hidden bg-white/25"
+              className="group relative h-1.5 w-6 overflow-hidden bg-white/25 md:w-12"
             >
               <span
                 className="absolute inset-y-0 left-0 bg-alltak-blue"
